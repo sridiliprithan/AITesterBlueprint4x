@@ -1,0 +1,530 @@
+Test Case ID: VWO-001
+Summary: Successful authentication with valid credentials
+Description: Verify that a registered user can log in to app.vwo.com using valid email and password credentials.
+Preconditions:
+  - The user has a valid VWO account.
+  - The login page is accessible.
+Test Steps:
+  1. Navigate to https://app.vwo.com.
+  2. Enter a valid registered email address.
+  3. Enter the corresponding valid password.
+  4. Click Sign In.
+Expected Result:
+  - The user is authenticated successfully.
+  - The VWO dashboard loads without errors.
+  - The user can access the account homepage.
+Test Data:
+  - Email: valid.user@example.com
+  - Password: CorrectPassword123!
+Priority: High
+Type: Functional
+Component: Authentication
+
+---
+
+Test Case ID: VWO-002
+Summary: Email format validation on login
+Description: Validate that the login page rejects invalid email formats and displays a relevant validation message.
+Preconditions:
+  - The login page is accessible.
+Test Steps:
+  1. Navigate to the login page.
+  2. Enter an invalid email address format into the Email field.
+  3. Enter a valid password.
+  4. Click Sign In.
+Expected Result:
+  - The login attempt is blocked.
+  - A validation error appears indicating the email format is invalid.
+  - The user remains on the login page.
+Test Data:
+  - Email: invalid-email-format
+  - Password: CorrectPassword123!
+Priority: High
+Type: Validation
+Component: Authentication
+
+---
+
+Test Case ID: VWO-003
+Summary: Incorrect password error handling
+Description: Confirm that using a valid email with an incorrect password fails authentication and displays the correct message.
+Preconditions:
+  - The user has a registered account.
+  - The login page is accessible.
+Test Steps:
+  1. Enter a valid registered email address.
+  2. Enter an incorrect password.
+  3. Click Sign In.
+Expected Result:
+  - The login attempt fails.
+  - An error message is displayed such as "Incorrect email or password.".
+  - The user remains on the login page.
+Test Data:
+  - Email: valid.user@example.com
+  - Password: WrongPassword456!
+Priority: High
+Type: Negative Functional
+Component: Authentication
+
+---
+
+Test Case ID: VWO-004
+Summary: Password reset workflow initiation
+Description: Verify that the user can initiate the password reset process from the login page.
+Preconditions:
+  - The login page is accessible.
+Test Steps:
+  1. Navigate to the login page.
+  2. Click the "Forgot Password" link.
+  3. Enter the registered email address.
+  4. Submit the reset request.
+Expected Result:
+  - The user receives confirmation that a password reset email has been sent.
+  - The system sends the reset email to the registered address.
+Test Data:
+  - Email: valid.user@example.com
+Priority: Medium
+Type: Functional
+Component: Authentication
+
+---
+
+Test Case ID: VWO-005
+Summary: Remember Me persistence across sessions
+Description: Verify that the Remember Me option retains the user's email on subsequent visits.
+Preconditions:
+  - The user has a registered VWO account.
+  - The login page is accessible.
+Test Steps:
+  1. Enter a valid email address and password.
+  2. Select Remember Me.
+  3. Sign in successfully.
+  4. Sign out and return to the login page.
+Expected Result:
+  - The email address remains pre-populated or reloaded.
+  - The user is not required to re-enter the email address.
+Test Data:
+  - Email: valid.user@example.com
+  - Password: CorrectPassword123!
+Priority: Medium
+Type: Functional
+Component: Authentication
+
+---
+
+Test Case ID: VWO-006
+Summary: Dashboard loads core widgets successfully
+Description: Validate that the VWO dashboard loads and displays key widgets after successful login.
+Preconditions:
+  - User is logged into the application.
+  - Dashboard page is accessible.
+Test Steps:
+  1. Navigate to the VWO dashboard.
+  2. Verify that key widgets appear: campaign summary, performance metrics, and recent activity.
+Expected Result:
+  - Dashboard widgets load successfully.
+  - No rendering errors or broken elements appear.
+Test Data:
+  - N/A
+Priority: High
+Type: UI/Functional
+Component: Dashboard
+
+---
+
+Test Case ID: VWO-007
+Summary: Create new campaign workflow
+Description: Verify that a user can create a new campaign through the campaign creation workflow.
+Preconditions:
+  - User is authenticated.
+  - Campaign creation access is available.
+Test Steps:
+  1. Navigate to the Campaigns section.
+  2. Click Create New Campaign.
+  3. Enter campaign name, objective, visitor segmentation, and schedule details.
+  4. Save the campaign.
+Expected Result:
+  - The campaign is created successfully.
+  - A confirmation message appears.
+  - The new campaign is listed in the campaign dashboard.
+Test Data:
+  - Campaign Name: "Homepage CTA Test"
+  - Objective: "Increase conversions"
+  - Audience: New visitors
+Priority: High
+Type: Functional
+Component: Campaign Management
+
+---
+
+Test Case ID: VWO-008
+Summary: Campaign targeting condition application
+Description: Confirm that specified audience targeting conditions are applied when configuring a campaign.
+Preconditions:
+  - User is authenticated.
+  - Campaign creation/edit screen is open.
+Test Steps:
+  1. Open an existing campaign or create a new campaign.
+  2. Define targeting conditions (URL contains, device type, visitor segment).
+  3. Save the campaign settings.
+Expected Result:
+  - Targeting rules are saved successfully.
+  - The campaign reflects the configured audience conditions.
+Test Data:
+  - URL contains: "/pricing"
+  - Device type: Desktop
+Priority: High
+Type: Functional
+Component: Campaign Management
+
+---
+
+Test Case ID: VWO-009
+Summary: Experiment variation creation and preview
+Description: Validate that a user can create and preview experiment variations successfully.
+Preconditions:
+  - User is authenticated.
+  - Experiment creation is available.
+Test Steps:
+  1. Navigate to the Experiments section.
+  2. Create a new experiment with at least one variation.
+  3. Configure variation changes and preview them.
+  4. Save the experiment.
+Expected Result:
+  - The experiment variation is created and saved.
+  - The preview accurately displays the variation.
+Test Data:
+  - Experiment Name: "Banner Color Test"
+  - Variation Name: "Blue Banner"
+Priority: High
+Type: Functional
+Component: Experiment Management
+
+---
+
+Test Case ID: VWO-010
+Summary: Traffic allocation updates for experiment variations
+Description: Verify that traffic allocation adjustments take effect for experiment variations.
+Preconditions:
+  - User is authenticated.
+  - Experiment with variations exists.
+Test Steps:
+  1. Open the experiment settings.
+  2. Adjust traffic distribution percentages between Control and Variation.
+  3. Save the changes.
+Expected Result:
+  - The system accepts the traffic allocation update.
+  - The experiment reflects the new distribution percentages.
+Test Data:
+  - Control: 60%
+  - Variation A: 40%
+Priority: Medium
+Type: Functional
+Component: Experiment Management
+
+---
+
+Test Case ID: VWO-011
+Summary: Report generation displays expected metrics
+Description: Validate that experiment reports generate correctly and display the expected performance metrics.
+Preconditions:
+  - User is authenticated.
+  - An experiment has completed data capture.
+Test Steps:
+  1. Navigate to the Reporting section.
+  2. Select a completed experiment.
+  3. Generate the report and review metrics.
+Expected Result:
+  - The report displays relevant metrics such as conversions, visitors, and confidence level.
+  - No data rendering errors occur.
+Test Data:
+  - Experiment: "Homepage CTA Test"
+Priority: High
+Type: Functional
+Component: Reporting
+
+---
+
+Test Case ID: VWO-012
+Summary: Export report data to CSV
+Description: Verify that a user can export experiment report data to a CSV file.
+Preconditions:
+  - User is authenticated.
+  - A generated report is available.
+Test Steps:
+  1. Generate the report for an experiment.
+  2. Click Export and choose CSV.
+  3. Confirm download completion.
+Expected Result:
+  - A CSV file downloads successfully.
+  - The exported file includes the report metrics.
+Test Data:
+  - Experiment: "Homepage CTA Test"
+Priority: Medium
+Type: Functional
+Component: Reporting
+
+---
+
+Test Case ID: VWO-013
+Summary: Role-based access restriction enforcement
+Description: Confirm that users with limited roles cannot access administrative campaign settings.
+Preconditions:
+  - User is assigned a restricted role.
+  - User is authenticated.
+Test Steps:
+  1. Attempt to access the campaign settings page.
+  2. Attempt to edit campaign configuration.
+Expected Result:
+  - Access is denied for restricted users.
+  - A message is displayed explaining the permissions limitation.
+Test Data:
+  - User Role: Viewer
+Priority: High
+Type: Security
+Component: Access Control
+
+---
+
+Test Case ID: VWO-014
+Summary: Update user profile information
+Description: Verify that a user can update their profile information in account settings.
+Preconditions:
+  - User is authenticated.
+  - Account settings page is accessible.
+Test Steps:
+  1. Navigate to Account Settings.
+  2. Update the display name and phone number.
+  3. Save the changes.
+Expected Result:
+  - The profile updates are saved successfully.
+  - The updated information displays correctly.
+Test Data:
+  - Display Name: "Test User"
+  - Phone: "+1-555-123-4567"
+Priority: Medium
+Type: Functional
+Component: Account Management
+
+---
+
+Test Case ID: VWO-015
+Summary: Configure notification preferences
+Description: Validate that the user can configure email notification preferences in their account profile.
+Preconditions:
+  - User is authenticated.
+  - Notification settings are available.
+Test Steps:
+  1. Navigate to Notification Settings.
+  2. Enable or disable email alerts for campaign events.
+  3. Save the preference.
+Expected Result:
+  - The preference is saved successfully.
+  - Email notifications reflect the selected settings.
+Test Data:
+  - Email alerts: Enabled
+Priority: Low
+Type: Functional
+Component: Account Management
+
+---
+
+Test Case ID: VWO-016
+Summary: Session timeout auto-logout
+Description: Confirm that the application logs the user out automatically after a defined inactivity period.
+Preconditions:
+  - User is authenticated.
+  - Session timeout is configured.
+Test Steps:
+  1. Log in to the application.
+  2. Leave the session idle for the configured timeout duration.
+  3. Attempt to interact with the application after timeout.
+Expected Result:
+  - The user is redirected to the login page.
+  - A message indicates the session has expired.
+Test Data:
+  - Idle period: configured timeout value
+Priority: Medium
+Type: Security
+Component: Session Management
+
+---
+
+Test Case ID: VWO-017
+Summary: Expired session handling on page actions
+Description: Verify that actions attempted after session expiration redirect to login and display the proper message.
+Preconditions:
+  - User is authenticated.
+  - Session timeout is configured.
+Test Steps:
+  1. Let the session expire.
+  2. Attempt to create or save a campaign.
+Expected Result:
+  - The system prevents the action.
+  - User is redirected to login with a session expiration notice.
+Test Data:
+  - N/A
+Priority: High
+Type: Security
+Component: Session Management
+
+---
+
+Test Case ID: VWO-018
+Summary: Campaign search returns expected results
+Description: Validate that the campaign search feature returns accurate results for the entered query.
+Preconditions:
+  - User is authenticated.
+  - Multiple campaigns exist in the account.
+Test Steps:
+  1. Navigate to the campaigns listing page.
+  2. Enter a search query for a campaign name.
+  3. Submit the search.
+Expected Result:
+  - The search results include campaigns matching the query.
+  - Irrelevant campaigns are excluded.
+Test Data:
+  - Search query: "Homepage CTA"
+Priority: Medium
+Type: Functional
+Component: Campaign Management
+
+---
+
+Test Case ID: VWO-019
+Summary: Mobile responsiveness of core pages
+Description: Confirm that the VWO dashboard and campaign pages render correctly on a mobile viewport.
+Preconditions:
+  - User is authenticated.
+Test Steps:
+  1. Access the dashboard on a mobile viewport.
+  2. Access the campaign listing page.
+  3. Verify UI elements display correctly and remain usable.
+Expected Result:
+  - Core pages display in a mobile-responsive layout.
+  - No layout breaks or hidden actions occur.
+Test Data:
+  - Viewport: 375x812
+Priority: Low
+Type: UI
+Component: Responsive Design
+
+---
+
+Test Case ID: VWO-020
+Summary: Keyboard accessibility for navigation
+Description: Verify that the main VWO navigation is accessible using keyboard-only input.
+Preconditions:
+  - User is authenticated.
+Test Steps:
+  1. Focus the page and use Tab to navigate through the top-level navigation.
+  2. Confirm each navigation element receives focus.
+  3. Activate a navigation item using Enter.
+Expected Result:
+  - Keyboard focus moves through navigation elements logically.
+  - Navigation items can be activated via keyboard.
+Test Data:
+  - N/A
+Priority: Low
+Type: Accessibility
+Component: UI Navigation
+
+---
+
+Test Case ID: VWO-021
+Summary: Error message for invalid campaign configuration
+Description: Validate that invalid campaign configuration input displays an appropriate error message and prevents save.
+Preconditions:
+  - User is authenticated.
+  - Campaign creation page is open.
+Test Steps:
+  1. Enter invalid campaign details such as an empty name.
+  2. Attempt to save the campaign.
+Expected Result:
+  - The save action is blocked.
+  - A clear error message appears next to the invalid field.
+Test Data:
+  - Campaign Name: [blank]
+Priority: Medium
+Type: Validation
+Component: Campaign Management
+
+---
+
+Test Case ID: VWO-022
+Summary: Integration configuration for analytics provider
+Description: Verify that a user can configure an analytics integration for the account.
+Preconditions:
+  - User is authenticated.
+  - Integration settings page is accessible.
+Test Steps:
+  1. Navigate to the Integrations section.
+  2. Configure integration settings for a supported analytics provider.
+  3. Save the configuration.
+Expected Result:
+  - The analytics integration saves successfully.
+  - Integration status indicates it is active.
+Test Data:
+  - Provider: Google Analytics
+  - Tracking ID: UA-12345678-1
+Priority: Medium
+Type: Functional
+Component: Integrations
+
+---
+
+Test Case ID: VWO-023
+Summary: Dashboard metric refresh after campaign change
+Description: Confirm that dashboard metrics refresh correctly after an active campaign is updated.
+Preconditions:
+  - User is authenticated.
+  - An active campaign exists.
+Test Steps:
+  1. Update an active campaign metric or configuration.
+  2. Return to the dashboard.
+  3. Verify the displayed metrics update accordingly.
+Expected Result:
+  - Dashboard metrics reflect the campaign changes.
+  - No stale or incorrect values remain.
+Test Data:
+  - Campaign: "Homepage CTA Test"
+Priority: Medium
+Type: Functional
+Component: Dashboard
+
+---
+
+Test Case ID: VWO-024
+Summary: Logout functionality completes successfully
+Description: Verify that the user can log out from the application and returns to the login page.
+Preconditions:
+  - User is authenticated.
+Test Steps:
+  1. Click the user profile or logout action.
+  2. Confirm the logout action.
+Expected Result:
+  - The user is logged out.
+  - The login page is displayed.
+Test Data:
+  - N/A
+Priority: High
+Type: Functional
+Component: Authentication
+
+---
+
+Test Case ID: VWO-025
+Summary: Application handles invalid URLs gracefully
+Description: Verify that navigating to an invalid or expired VWO URL displays an appropriate error page or redirect.
+Preconditions:
+  - User is authenticated.
+Test Steps:
+  1. Navigate to a known invalid or expired VWO URL.
+Expected Result:
+  - The application shows an error page or redirects to a valid landing page.
+  - The user receives a clear message describing the issue.
+Test Data:
+  - URL: https://app.vwo.com/invalid-path
+Priority: Low
+Type: Error Handling
+Component: Routing
