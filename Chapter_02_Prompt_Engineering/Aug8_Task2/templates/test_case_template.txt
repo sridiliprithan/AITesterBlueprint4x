@@ -1,0 +1,15 @@
+Test Case ID: {{test_case_id}}
+Summary: {{summary}}
+Description: {{description}}
+Preconditions:
+  - {{precondition_1}}
+Test Steps:
+  1. {{step_1}}
+  2. {{step_2}}
+Expected Result:
+  - {{expected_result}}
+Test Data:
+  - {{test_data}}
+Priority: {{priority}}
+Type: {{type}}
+Component: {{component}}
