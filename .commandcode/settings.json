@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(py:*)",
+      "Shell(npm:*)",
+      "Shell(npx vite build)",
+      "Shell(dir node_modules\\.bin\\vite* 2>nul & echo --- & dir node_modules 2>nul | findstr /i \"vite react\")",
+      "Shell(agent-browser:*)",
+      "Shell(set:*)",
+      "Shell(where:*)",
+      "Shell(dir:*)",
+      "Shell(move:*)",
+      "Shell(curl -s -o NUL -w \"%{http_code}\" http://127.0.0.1:5173/)",
+      "Shell(curl -s -o NUL -w \"%{http_code}\" http://127.0.0.1:8000/)",
+      "Shell(curl -s http://127.0.0.1:8000/api/health)",
+      "Shell(curl -s -X POST http://127.0.0.1:8000/api/generate-test-plan -H \"Content-Type: application/json\" -d \"{\\\"jira_ticket_key\\\": \\\"KAN-6\\\"}\")",
+      "Shell(node --version)",
+      "Shell(npx --version)",
+      "Shell(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --yes --turbopack)",
+      "Shell(npx create-next-app@latest qa-careeros --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --yes --turbopack)",
+      "powershell",
+      "Shell(findstr:*)",
+      "Shell(git:*)",
+      "Shell(npx create-next-app@latest job_tracker --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --yes --turbopack)",
+      "Shell(ren:*)",
+      "Shell(node -e console.log(require('fs').existsSync('src/lib/utils.ts') ? 'utils exists' : 'NO utils'))"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

@@ -1,0 +1,43 @@
+:root {
+  --bg: #0f1220;
+  --bg-soft: #171b2e;
+  --bg-card: #1d2238;
+  --border: #2c3350;
+  --text: #dfe3f2;
+  --text-dim: #9aa3c7;
+  --accent: #6c8cff;
+  --accent-strong: #4f6ef7;
+  --ok: #35c98e;
+  --warn: #ffb454;
+  --err: #ff6b6b;
+  --mono: ui-monospace, Consolas, "Courier New", monospace;
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+
+  font: 15px/1.55 var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(1200px 600px at 20% -10%, #1b2340 0%, var(--bg) 55%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+code {
+  font-family: var(--mono);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 0.9em;
+}

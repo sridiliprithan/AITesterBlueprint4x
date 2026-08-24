@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* ============ Light design tokens (TestPath-inspired, light mode) ============ */
+
+:root {
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --surface-2: #eef1f4;
+  --surface-hover: #e6eaef;
+  --border: #d9dee5;
+  --border-strong: #b3bcc7;
+  --text: #1c2430;
+  --text-dim: #55606e;
+  --text-faint: #8491a0;
+  --brand: #0fa897;
+  --brand-dim: rgba(15, 168, 151, 0.12);
+  --pass: #1a7f37;
+  --pass-dim: rgba(26, 127, 55, 0.12);
+  --fail: #d1242f;
+  --fail-dim: rgba(209, 36, 47, 0.12);
+  --run: #0969da;
+  --run-dim: rgba(9, 105, 218, 0.12);
+  --warn: #9a6700;
+  --warn-dim: rgba(154, 103, 0, 0.14);
+  --radius: 10px;
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--brand-dim);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
